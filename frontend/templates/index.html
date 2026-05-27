@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Teleco JEAT{% endblock %}
+
+{% block content %}
+<header class="dashboard-header">
+  <div>
+    <p class="eyebrow">Sistema administrativo</p>
+    <h1 class="dashboard-title" id="dashboardTitle">Dashboard Teleco JEAT</h1>
+  </div>
+  <div class="header-filters">
+    <a class="btn btn-outline-primary btn-sm" href="{{ api_base_url }}/docs" target="_blank">Swagger API</a>
+    <a class="btn btn-primary btn-sm" href="/documentacion">Documentacion</a>
+  </div>
+</header>
+
+<div class="row g-3 mb-3" id="kpiRow"></div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-7">
+    <div class="card chart-card">
+      <div class="card-header">Facturacion mensual</div>
+      <div class="card-body">
+        <div class="chart-container">
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card chart-card">
+      <div class="card-header">Contratos por plan</div>
+      <div class="card-body" id="plansList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card chart-card">
+      <div class="card-header">Pagos por metodo</div>
+      <div class="card-body">
+        <div class="chart-container chart-container-sm">
+          <canvas id="paymentsChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card chart-card">
+      <div class="card-body">
+        <div class="table-tabs" id="tableTabs"></div>
+        <div class="table-responsive">
+          <table class="table sales-table mb-0">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

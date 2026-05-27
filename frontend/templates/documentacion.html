@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Documentacion | Teleco JEAT{% endblock %}
+
+{% block content %}
+<header class="dashboard-header">
+  <div>
+    <p class="eyebrow">Documentacion tecnica y funcional</p>
+    <h1 class="dashboard-title">Teleco JEAT Fullstack</h1>
+  </div>
+  <a class="btn btn-outline-primary" href="{{ api_base_url }}/docs" target="_blank">Abrir Swagger</a>
+</header>
+
+<div class="card chart-card">
+  <div class="card-body">
+    <section class="doc-section">
+      <h2>1. Presentacion</h2>
+      <p>Teleco JEAT es un sistema administrativo para gestionar clientes, planes, contratos, instalaciones, facturacion, pagos y tickets de soporte de una empresa de telecomunicaciones. La solucion integra PostgreSQL, FastAPI, Flask, Bootstrap, HTML y JavaScript vanilla.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>2. Objetivos</h2>
+      <p>El objetivo general es centralizar la operacion comercial y tecnica de Teleco JEAT mediante una plataforma web funcional, documentada y ejecutable con Docker.</p>
+      <ul>
+        <li>Administrar informacion de clientes, planes y contratos.</li>
+        <li>Controlar facturas, pagos e instalaciones.</li>
+        <li>Registrar y consultar tickets de soporte.</li>
+        <li>Visualizar indicadores en un dashboard conectado a PostgreSQL.</li>
+        <li>Exponer una API REST documentada automaticamente con Swagger.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>3. Arquitectura</h2>
+      <p>El frontend Flask sirve las vistas HTML y consume la API FastAPI mediante peticiones fetch desde JavaScript. FastAPI procesa las reglas de negocio y persiste la informacion en PostgreSQL usando SQLAlchemy.</p>
+      <pre>Usuario -> Flask + Bootstrap -> JS fetch -> FastAPI -> SQLAlchemy -> PostgreSQL</pre>
+    </section>
+
+    <section class="doc-section">
+      <h2>4. Modelo de datos</h2>
+      <p>El modelo relacional parte del DER entregado. Las relaciones principales son: un cliente puede tener varios contratos y tickets; un contrato pertenece a un cliente, un plan y un vendedor; las facturas dependen de contratos y los pagos dependen de facturas.</p>
+      <div class="table-responsive">
+        <table class="table sales-table">
+          <thead><tr><th>Tabla</th><th>Proposito</th><th>Clave primaria</th></tr></thead>
+          <tbody>
+            <tr><td>clientes</td><td>Datos personales y contacto del usuario del servicio.</td><td>id_cliente</td></tr>
+            <tr><td>vendedores</td><td>Equipo comercial responsable de contratos.</td><td>id_vendedor</td></tr>
+            <tr><td>planes</td><td>Catalogo de servicios de internet, TV y telefonia.</td><td>id_plan</td></tr>
+            <tr><td>contratos</td><td>Relacion comercial entre cliente, plan y vendedor.</td><td>id_contrato</td></tr>
+            <tr><td>instalaciones</td><td>Agenda y estado tecnico de instalacion.</td><td>id_instalacion</td></tr>
+            <tr><td>facturas</td><td>Cobros generados por contrato.</td><td>id_factura</td></tr>
+            <tr><td>pagos</td><td>Pagos aplicados a facturas.</td><td>id_pago</td></tr>
+            <tr><td>tickets_soporte</td><td>Solicitudes de soporte asociadas a clientes.</td><td>id_ticket</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>5. Instalacion con Docker</h2>
+      <p>Desde la raiz del proyecto ejecute:</p>
+      <pre>docker compose up --build</pre>
+      <p>Servicios disponibles:</p>
+      <ul>
+        <li>Frontend Flask: http://localhost:5000</li>
+        <li>FastAPI: http://localhost:8000</li>
+        <li>Swagger: http://localhost:8000/docs</li>
+        <li>PostgreSQL: localhost:5432</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>6. Manual de uso</h2>
+      <p>Use la barra lateral para navegar entre modulos. Cada modulo incluye tabla de registros, boton de creacion, formulario de edicion y eliminacion. El dashboard resume la operacion con KPIs, graficas y ultimos movimientos.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>7. Endpoints principales</h2>
+      <pre>GET    /api/clientes/
+POST   /api/clientes/
+PUT    /api/clientes/{id}
+DELETE /api/clientes/{id}
+
+GET    /api/dashboard/kpis
+GET    /api/dashboard/facturacion-mensual
+GET    /api/dashboard/contratos-por-plan
+GET    /api/dashboard/pagos-por-metodo
+GET    /api/dashboard/ultimos</pre>
+    </section>
+
+    <section class="doc-section">
+      <h2>8. Ejemplo JSON</h2>
+      <pre>{
+  "nombres": "Carlos Andres",
+  "apellidos": "Gomez Perez",
+  "cedula": "1234567890",
+  "telefono": "3001234567",
+  "email": "carlos@example.com",
+  "direccion": "Calle 10 # 20-30"
+}</pre>
+    </section>
+
+    <section class="doc-section">
+      <h2>9. Conclusiones</h2>
+      <p>El sistema demuestra integracion fullstack real: persistencia relacional, API REST, frontend responsive, dashboard analitico, documentacion tecnica y despliegue reproducible con Docker.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

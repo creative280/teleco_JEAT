@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentacion Teleco JEAT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f5f7fb; color: #263238; }
+    .hero { background: linear-gradient(135deg, #4a90e2, #764ba2); color: #fff; padding: 4rem 0; }
+    .section { background: #fff; border-radius: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.08); margin: 1.5rem 0; padding: 2rem; }
+    pre { background: #f8f9fa; border: 1px solid #edf0f2; border-radius: 10px; padding: 1rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Teleco JEAT Fullstack</h1>
+      <p class="lead">Sistema administrativo con PostgreSQL, FastAPI, Flask, Bootstrap y JavaScript vanilla.</p>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <section class="section">
+      <h2>Objetivo</h2>
+      <p>Centralizar la gestion de clientes, planes, contratos, facturacion, pagos, instalaciones y soporte tecnico de una empresa de telecomunicaciones.</p>
+    </section>
+
+    <section class="section">
+      <h2>Arquitectura</h2>
+      <p>La aplicacion separa responsabilidades entre frontend, API y base de datos. Flask sirve las vistas, JavaScript consume FastAPI mediante fetch y PostgreSQL almacena la informacion relacional.</p>
+      <pre>Usuario -> Flask -> Bootstrap/JS -> FastAPI -> SQLAlchemy -> PostgreSQL</pre>
+    </section>
+
+    <section class="section">
+      <h2>Modelo entidad relacion</h2>
+      <table class="table">
+        <thead><tr><th>Entidad</th><th>Descripcion</th><th>Relaciones</th></tr></thead>
+        <tbody>
+          <tr><td>clientes</td><td>Usuarios del servicio.</td><td>Contratos y tickets.</td></tr>
+          <tr><td>planes</td><td>Servicios disponibles.</td><td>Contratos.</td></tr>
+          <tr><td>vendedores</td><td>Responsables comerciales.</td><td>Contratos.</td></tr>
+          <tr><td>contratos</td><td>Servicio contratado.</td><td>Cliente, plan, vendedor, facturas e instalaciones.</td></tr>
+          <tr><td>facturas</td><td>Cobros generados.</td><td>Contrato y pagos.</td></tr>
+          <tr><td>pagos</td><td>Pagos realizados.</td><td>Factura.</td></tr>
+          <tr><td>tickets_soporte</td><td>Casos de soporte.</td><td>Cliente.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Instalacion</h2>
+      <pre>docker compose up --build</pre>
+      <ul>
+        <li>Frontend: http://localhost:5000</li>
+        <li>API: http://localhost:8000</li>
+        <li>Swagger: http://localhost:8000/docs</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Endpoints de ejemplo</h2>
+      <pre>GET /api/clientes/
+POST /api/clientes/
+GET /api/dashboard/kpis
+GET /api/dashboard/facturacion-mensual</pre>
+    </section>
+
+    <section class="section">
+      <h2>Ejemplo de cliente</h2>
+      <pre>{
+  "nombres": "Carlos Andres",
+  "apellidos": "Gomez Perez",
+  "cedula": "1234567890",
+  "telefono": "3001234567",
+  "email": "carlos@example.com",
+  "direccion": "Calle 10 # 20-30"
+}</pre>
+    </section>
+  </main>
+</body>
+</html>

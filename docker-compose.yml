@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: teleco_jeat_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: teleco_jeat
+      POSTGRES_USER: teleco_user
+      POSTGRES_PASSWORD: teleco_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teleco_user -d teleco_jeat"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    container_name: teleco_jeat_api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://teleco_user:teleco_password@postgres:5432/teleco_jeat
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+    container_name: teleco_jeat_web
+    restart: unless-stopped
+    environment:
+      PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "5000:5000"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
